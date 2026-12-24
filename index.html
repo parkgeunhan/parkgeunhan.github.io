@@ -436,30 +436,6 @@ footer .wrap{display:grid;gap:6px}
   color:var(--gold-soft);line-height:1.65;
 }
 
-/* ── banner images ───────────────────────── */
-.banner-sec{padding:clamp(30px,5vw,50px) 0}
-.banner-wrap{max-width:600px;margin:0 auto}
-.banner-inline{margin-top:30px;max-width:540px}
-.banner-card{
-  display:block;background:#fff;border:1px solid var(--line);border-radius:18px;
-  padding:10px;box-shadow:var(--shadow);overflow:hidden;
-  transition:transform .18s ease, box-shadow .18s ease;
-}
-.banner-card:active{transform:translateY(1px)}
-.banner-card img{width:100%;max-width:100%;height:auto;border-radius:11px;display:block}
-a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px rgba(15,35,66,.5)}
-.banner-note{margin-top:11px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
-@media (prefers-color-scheme: dark){.banner-card{border-color:#2C3746}}
-
-/* ── 4 insurance areas ───────────────────── */
-.ins-map{margin-top:26px;display:grid;gap:10px}
-.ins{
-  border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:var(--card);
-}
-.ins b{display:flex;align-items:baseline;gap:9px;font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-.ins b i{font-family:var(--mono);font-style:normal;font-size:11.5px;color:var(--gold);letter-spacing:0}
-.ins span{display:block;margin-top:5px;font-size:12.8px;line-height:1.65;color:var(--muted)}
-.ins-note{margin-top:14px;font-size:12.8px;line-height:1.75;color:var(--muted)}
 .area-tag{
   display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;
   color:var(--gold);background:var(--gold-wash);
@@ -498,60 +474,51 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
 .cat-chip em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold);margin-left:5px}
 .blog-actions{margin-top:24px}
 
-/* ── claim issue analysis ────────────────── */
-.analysis-card{
-  position:relative;overflow:hidden;margin-top:30px;
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:24px 20px 26px;box-shadow:var(--shadow);
+/* ── expertise notes (쟁점 분석 · 손해사정의 기준) ── */
+.expertise-notes{margin-top:16px;display:grid;gap:14px}
+.analysis-card,
+.standard-card{
+  position:relative;overflow:hidden;
+  border-radius:18px;padding:24px 20px 26px;box-shadow:var(--shadow);
 }
+.analysis-card{background:var(--card);border:1px solid var(--line)}
 .analysis-card::before{
   content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
   background:linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--gold) 18%, transparent));
 }
+.standard-card{
+  background:var(--gold-wash);
+  border:1px solid color-mix(in srgb, var(--gold) 24%, var(--line));
+}
 .analysis-label{
   display:flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:15px;
+  color:var(--gold);margin-bottom:10px;
 }
 .analysis-label svg{width:16px;height:16px;flex:none}
+.analysis-title{
+  font-family:var(--serif);font-weight:600;font-size:clamp(17.5px,3.4vw,21px);
+  line-height:1.45;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px;text-wrap:balance;
+}
 .analysis-card p{color:var(--muted);font-size:14.5px;line-height:1.9}
-.analysis-card p + p{margin-top:13px}
-.analysis-card p:first-of-type{
-  color:var(--ink);font-family:var(--serif);font-weight:500;
-  font-size:clamp(15.5px,2.2vw,17px);line-height:1.85;letter-spacing:-.01em;
-}
-
-/* ── standard (손해사정의 기준) ──────────── */
-.standard{
-  background:var(--gold-wash);
-  border-top:1px solid color-mix(in srgb, var(--gold) 24%, var(--line));
-  border-bottom:1px solid color-mix(in srgb, var(--gold) 24%, var(--line));
-}
-.standard .sec-head{max-width:40em}
-.standard h2{color:var(--ink)}
+.analysis-card p + p{margin-top:11px}
 .standard-lead{
-  margin-top:20px;padding-left:16px;border-left:2px solid var(--gold);
+  padding-left:14px;border-left:2px solid var(--gold);
   font-family:var(--serif);font-weight:600;
-  font-size:clamp(16.5px,3.6vw,22px);line-height:1.7;letter-spacing:-.02em;
-  color:var(--ink);max-width:32em;text-wrap:balance;
+  font-size:clamp(15.5px,2.6vw,18px);line-height:1.65;letter-spacing:-.02em;
+  color:var(--ink);text-wrap:balance;
 }
-.standard-body{
-  margin-top:16px;color:var(--muted);font-size:14.5px;line-height:1.9;
-  max-width:40em;
-}
+.standard-body{margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.9}
 
 /* ── wide layouts ────────────────────────── */
-@media (min-width:680px){
-  .analysis-card{padding:30px 32px 32px 36px}
-  .analysis-card p{font-size:15.2px}
-  .analysis-label{margin-bottom:17px}
-}
 @media (min-width:680px){
   .strengths{grid-template-columns:repeat(2,1fr);gap:16px}
   .fields{grid-template-columns:repeat(2,1fr);gap:14px}
   .field-actual{padding:0 18px 20px 65px}
-  .ins-map{grid-template-columns:repeat(2,1fr)}
   .blog-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .analysis-card,.standard-card{padding:28px 28px 30px 30px}
+  .analysis-title{font-size:21px}
+  .analysis-card p,.standard-body{font-size:15px}
   .seal{
     display:block;position:absolute;right:26px;top:30px;width:104px;height:104px;
     border-radius:22px;object-fit:cover;
@@ -579,7 +546,7 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
   .credential dt:first-child{margin-top:0}
   .credential dd{margin:4px 0 0;font-size:14.2px;line-height:1.65;color:var(--hero-ink)}
   .credential dd.small{color:var(--hero-muted);font-size:13px}
-  .ins-map{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .expertise-notes{grid-template-columns:repeat(2,1fr);gap:16px}
   .blog-grid{grid-template-columns:repeat(3,1fr);gap:16px}
   .strengths{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
   .card{padding:26px 24px}
@@ -680,18 +647,6 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
     </div>
   </section>
 
-  <!-- ── 4대 영역 배너 ─────────────────────── -->
-  <section class="banner-sec" aria-label="상담 영역 안내">
-    <div class="wrap">
-      <div class="banner-wrap">
-        <a class="banner-card" href="tel:01064800972" aria-label="전화 상담 010-6480-0972">
-          <img src="banner-consult.jpg" alt="고객의 입장에서! 공정하고 합리적인 보험금 산정을 도와주는 박근한 손해사정사 — 자동차보험 · 근로자재해보험 · 배상책임보험 · 개인보험, 문의 바로하기 010-6480-0972" width="985" height="866" loading="lazy">
-        </a>
-        <p class="banner-note">이미지를 누르면 바로 전화로 연결됩니다 · <span class="mono">010-6480-0972</span></p>
-      </div>
-    </div>
-  </section>
-
   <!-- ── 핵심 강점 ───────────────────────────── -->
   <section id="strengths" aria-labelledby="strengths-title">
     <div class="wrap">
@@ -741,26 +696,6 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
     </div>
   </section>
 
-  <!-- ── 쟁점 분석 ─────────────────────────── -->
-  <section id="issues" aria-labelledby="issues-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Analysis</p>
-        <h2 id="issues-title">보험금 지급의 쟁점을 분석합니다.</h2>
-      </div>
-
-      <div class="analysis-card">
-        <div class="analysis-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.2 15.2 4.6 4.6"/></svg>
-          <span>Claim Analysis</span>
-        </div>
-        <p>보험금 청구 과정에서 발생하는 분쟁은 의학적 판단과 보험약관의 해석에 따라 달라질 수 있습니다.</p>
-        <p>박근한 손해사정사는 의무기록과 검사 결과를 면밀히 검토하고, 보험약관 및 관련 법률과 판례를 바탕으로 보험금 지급 여부의 쟁점을 분석합니다.</p>
-        <p>보험회사의 지급 거절 사유를 검토하고, 의학적·법률적 근거를 토대로 합리적인 손해사정과 정당한 보험금의 권리를 찾아드립니다</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ── 상담 분야 6 ───────────────────────── -->
   <section id="fields" aria-labelledby="fields-title">
     <div class="wrap">
@@ -768,33 +703,8 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
         <p class="sec-kicker">Practice</p>
         <h2 id="fields-title">6대 핵심 상담 분야</h2>
         <p>항목을 누르면 어떤 부분을 검토하는지 펼쳐 볼 수 있습니다.</p>
+        <p>근로자재해보험(근재) 상담도 함께 다룹니다. 어디에 해당하는지 모르겠다면 상황만 전화로 말씀해 주세요.</p>
       </div>
-
-      <div class="banner-wrap banner-inline">
-        <a class="banner-card" href="tel:01064800972" aria-label="전화 상담 010-6480-0972">
-          <img src="banner-fields.jpg" alt="자동차보험 · 근로자재해보험 · 배상책임보험 · 개인보험 — 보험금 주는 대로 받지 말고 정당하게 확인해 보세요. 010-6480-0972" width="1080" height="867" loading="lazy">
-        </a>
-      </div>
-
-      <div class="ins-map">
-        <div class="ins">
-          <b><i>1</i>자동차보험</b>
-          <span>교통사고 · 과실비율 · 휴업손해 · 후유장해</span>
-        </div>
-        <div class="ins">
-          <b><i>2</i>근로자재해보험</b>
-          <span>산재 보상 후 초과손해 · 맥브라이드 장해평가</span>
-        </div>
-        <div class="ins">
-          <b><i>3</i>배상책임보험</b>
-          <span>일상생활 · 영업 · 시설물 · 학교안전공제</span>
-        </div>
-        <div class="ins">
-          <b><i>4</i>개인보험</b>
-          <span>진단비 · 사망보험금 · 후유장해 · 의료사고</span>
-        </div>
-      </div>
-      <p class="ins-note">위 네 영역이 아래 6대 분야와 맞닿아 있습니다. 어디에 해당하는지 모르겠다면 상황만 전화로 말씀해 주세요.</p>
 
       <div class="fields">
         <!-- 1 교통사고 -->
@@ -926,11 +836,11 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
     </div>
   </section>
 
-  <!-- ── 전문 업무 분야 ─────────────────────── -->
+  <!-- ── 전문 업무 분야 & 손해사정의 기준 ───── -->
   <section id="specialty" aria-labelledby="specialty-title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">Specialty</p>
+        <p class="sec-kicker">Specialty &amp; Standard</p>
         <h2 id="specialty-title">전문 업무 분야</h2>
       </div>
 
@@ -972,18 +882,29 @@ a.banner-card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06), 0 16px 40px -22px r
           <p>의학적 사실관계, 보험약관의 해석, 관련 법률 및 판례를 종합적으로 검토하여 논리적이고 근거가 명확한 손해사정서를 작성합니다.</p>
         </article>
       </div>
-    </div>
-  </section>
 
-  <!-- ── 손해사정의 기준 ─────────────────────── -->
-  <section id="standard" class="standard" aria-labelledby="standard-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">Standard</p>
-        <h2 id="standard-title">손해사정의 기준</h2>
+      <div class="expertise-notes">
+        <article class="analysis-card" aria-labelledby="issues-title">
+          <div class="analysis-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.2 15.2 4.6 4.6"/></svg>
+            <span>Claim Analysis</span>
+          </div>
+          <h3 class="analysis-title" id="issues-title">보험금 지급의 쟁점을 분석합니다.</h3>
+          <p>보험금 청구 과정에서 발생하는 분쟁은 의학적 판단과 보험약관의 해석에 따라 달라질 수 있습니다.</p>
+          <p>박근한 손해사정사는 의무기록과 검사 결과를 면밀히 검토하고, 보험약관 및 관련 법률과 판례를 바탕으로 보험금 지급 여부의 쟁점을 분석합니다.</p>
+          <p>보험회사의 지급 거절 사유를 검토하고, 의학적·법률적 근거를 토대로 합리적인 손해사정과 정당한 보험금의 권리를 찾아드립니다</p>
+        </article>
+
+        <article class="standard-card" aria-labelledby="standard-title">
+          <div class="analysis-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M12 7 5.5 9 3.8 13.2h3.4L5.5 9M12 7l6.5 2 1.7 4.2h-3.4L18.5 9"/></svg>
+            <span>Standard</span>
+          </div>
+          <h3 class="analysis-title" id="standard-title">손해사정의 기준</h3>
+          <p class="standard-lead">의학적 근거를 확인하고, 약관을 해석하며, 법률적 기준에 따라 판단합니다.</p>
+          <p class="standard-body">단순히 보험금 지급을 주장하는 데 그치지 않고, 개별 사건의 사실관계와 쟁점을 분석하여 합리적인 손해사정 결과를 도출하는 것을 업무의 기준으로 삼습니다.</p>
+        </article>
       </div>
-      <p class="standard-lead">의학적 근거를 확인하고, 약관을 해석하며, 법률적 기준에 따라 판단합니다.</p>
-      <p class="standard-body">단순히 보험금 지급을 주장하는 데 그치지 않고, 개별 사건의 사실관계와 쟁점을 분석하여 합리적인 손해사정 결과를 도출하는 것을 업무의 기준으로 삼습니다.</p>
     </div>
   </section>
 
