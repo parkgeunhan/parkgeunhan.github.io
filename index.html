@@ -270,27 +270,43 @@ section{padding:clamp(48px,8vw,84px) 0}
 }
 .sec-head p{margin-top:12px;color:var(--muted);font-size:15px;line-height:1.8;max-width:36em}
 
-/* strengths */
-.strengths{display:grid;gap:14px;margin-top:32px}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+/* strengths · specialty — boxless divider list */
+.list{margin-top:32px;border-top:1px solid var(--line-strong)}
+.list li{
+  display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:3px;
+  padding:22px 0;border-bottom:1px solid var(--line);
 }
-.card-index{
-  font-family:var(--mono);font-size:11px;color:var(--gold);
-  letter-spacing:.12em;margin-bottom:12px;display:block;
+.list-no{
+  grid-column:1;grid-row:1 / span 2;padding-top:3px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;line-height:1.9;
+  color:var(--gold);font-variant-numeric:tabular-nums;
 }
-.card h3{
-  font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.5;
-  letter-spacing:-.01em;margin-bottom:8px;
+.list li h3{
+  grid-column:2;font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.5;
+  letter-spacing:-.01em;color:var(--ink);
 }
-.card p{color:var(--muted);font-size:14.5px;line-height:1.8}
-.icon{
-  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
-  background:var(--gold-wash);color:var(--gold);margin-bottom:16px;
-  border:1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+.list li p{grid-column:2;color:var(--muted);font-size:14.5px;line-height:1.8}
+.closing{
+  margin-top:30px;padding:2px 0 2px 18px;border-left:2px solid var(--gold);
 }
-.icon svg{width:21px;height:21px}
+.closing-label{
+  font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:8px;
+}
+.closing-line{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(17px,3vw,23px);line-height:1.6;letter-spacing:-.02em;
+  color:var(--ink);text-wrap:balance;
+}
+@media (min-width:900px){
+  .list li{
+    grid-template-columns:48px minmax(0,.95fr) minmax(0,1.35fr);
+    column-gap:24px;align-items:baseline;padding:26px 0;
+  }
+  .list-no{grid-row:1;padding-top:0}
+  .list li h3{grid-column:2;grid-row:1;font-size:19px}
+  .list li p{grid-column:3;grid-row:1;font-size:15px}
+}
 
 /* fields (6) */
 .fields{display:grid;gap:12px;margin-top:32px;align-items:start}
@@ -474,51 +490,11 @@ footer .wrap{display:grid;gap:6px}
 .cat-chip em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold);margin-left:5px}
 .blog-actions{margin-top:24px}
 
-/* ── expertise notes (쟁점 분석 · 손해사정의 기준) ── */
-.expertise-notes{margin-top:16px;display:grid;gap:14px}
-.analysis-card,
-.standard-card{
-  position:relative;overflow:hidden;
-  border-radius:18px;padding:24px 20px 26px;box-shadow:var(--shadow);
-}
-.analysis-card{background:var(--card);border:1px solid var(--line)}
-.analysis-card::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--gold) 18%, transparent));
-}
-.standard-card{
-  background:var(--gold-wash);
-  border:1px solid color-mix(in srgb, var(--gold) 24%, var(--line));
-}
-.analysis-label{
-  display:flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:10px;
-}
-.analysis-label svg{width:16px;height:16px;flex:none}
-.analysis-title{
-  font-family:var(--serif);font-weight:600;font-size:clamp(17.5px,3.4vw,21px);
-  line-height:1.45;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px;text-wrap:balance;
-}
-.analysis-card p{color:var(--muted);font-size:14.5px;line-height:1.9}
-.analysis-card p + p{margin-top:11px}
-.standard-lead{
-  padding-left:14px;border-left:2px solid var(--gold);
-  font-family:var(--serif);font-weight:600;
-  font-size:clamp(15.5px,2.6vw,18px);line-height:1.65;letter-spacing:-.02em;
-  color:var(--ink);text-wrap:balance;
-}
-.standard-body{margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.9}
-
 /* ── wide layouts ────────────────────────── */
 @media (min-width:680px){
-  .strengths{grid-template-columns:repeat(2,1fr);gap:16px}
   .fields{grid-template-columns:repeat(2,1fr);gap:14px}
   .field-actual{padding:0 18px 20px 65px}
   .blog-grid{grid-template-columns:repeat(2,1fr);gap:14px}
-  .analysis-card,.standard-card{padding:28px 28px 30px 30px}
-  .analysis-title{font-size:21px}
-  .analysis-card p,.standard-body{font-size:15px}
   .seal{
     display:block;position:absolute;right:26px;top:30px;width:104px;height:104px;
     border-radius:22px;object-fit:cover;
@@ -546,10 +522,7 @@ footer .wrap{display:grid;gap:6px}
   .credential dt:first-child{margin-top:0}
   .credential dd{margin:4px 0 0;font-size:14.2px;line-height:1.65;color:var(--hero-ink)}
   .credential dd.small{color:var(--hero-muted);font-size:13px}
-  .expertise-notes{grid-template-columns:repeat(2,1fr);gap:16px}
   .blog-grid{grid-template-columns:repeat(3,1fr);gap:16px}
-  .strengths{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-  .card{padding:26px 24px}
   .fields{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
   .field-head{padding:18px}
   .field-actual{padding:0 18px 20px}
@@ -656,43 +629,23 @@ footer .wrap{display:grid;gap:6px}
         <p>보험약관 및 특별약관의 보상내용 및 적용범위에 대하여 전문적 지식이 없는 경우는 보험회사가 아닌 보험소비자를 위하여 일할 수 있는 손해사정사를 선임해야 합니다.</p>
       </div>
 
-      <div class="strengths">
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4v16M7 20h10M12 7 5.5 9 3.8 13.2h3.4L5.5 9M12 7l6.5 2 1.7 4.2h-3.4L18.5 9"/>
-            </svg>
-          </div>
-          <span class="card-index">01</span>
+      <ul class="list">
+        <li>
+          <span class="list-no" aria-hidden="true">01</span>
           <h3>보험회사가 아닌 소비자편에서</h3>
           <p>이전까지만해도 눈 감고 받던 보험금, 이제는 주는 대로 바로 받지 마세요.</p>
-        </article>
-
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/>
-              <path d="M14 3v4a2 2 0 0 0 2 2h4"/><path d="M9 12h5M9 16h4"/>
-              <circle cx="17.5" cy="16.5" r="3.2"/><path d="m20 19 2 2"/>
-            </svg>
-          </div>
-          <span class="card-index">02</span>
-          <h3>약관 · 의무기록 · 판례 기반 손해사정서</h3>
-          <p>박근한 손해사정사를 만나면 나의 지켜야할 권리, 합당한 보험금 수령에 '길'이 열립니다.</p>
-        </article>
-
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/>
-              <circle cx="12" cy="10" r="2.6"/>
-            </svg>
-          </div>
-          <span class="card-index">03</span>
-          <h3>전남광주통합특별시 전 지역 밀착 상담</h3>
-          <p>여수·고흥·나주·장흥·순천·화순 등 전남 전역을 찾아가 상담합니다. 거리가 멀면 전화와 서류로 비대면 진행도 가능합니다.</p>
-        </article>
-      </div>
+        </li>
+        <li>
+          <span class="list-no" aria-hidden="true">02</span>
+          <h3>약관 · 판례 기반 손해사정서</h3>
+          <p>나의 지켜야할 권리, 합당한 보험금 수령에 '길'이 열립니다.</p>
+        </li>
+        <li>
+          <span class="list-no" aria-hidden="true">03</span>
+          <h3>전남광주통합특별시 전 지역 상담</h3>
+          <p>여수·고흥·나주·장흥·순천·화순 등 방문 및 비대면 상담이 가능합니다.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -844,66 +797,27 @@ footer .wrap{display:grid;gap:6px}
         <h2 id="specialty-title">전문 업무 분야</h2>
       </div>
 
-      <div class="strengths">
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>
-              <path d="M9 11h2M9 14h2M9 17h2"/>
-              <circle cx="15.4" cy="15.4" r="2.6"/><path d="m17.3 17.3 1.7 1.7"/>
-            </svg>
-          </div>
-          <span class="card-index">01</span>
+      <ul class="list">
+        <li>
+          <span class="list-no" aria-hidden="true">01</span>
           <h3>의무기록 분석 및 의학적 검토</h3>
-          <p>MRI·CT 영상검사, 진단서, 수술기록, 병리검사 및 각종 검사 결과를 분석하여 진단의 확정 여부와 보험금 지급 관련 의학적 쟁점을 검토합니다.</p>
-        </article>
-
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>
-              <circle cx="12" cy="14.2" r="3.4"/><path d="m9.6 11.8 4.8 4.8"/>
-            </svg>
-          </div>
-          <span class="card-index">02</span>
-          <h3>보험금 지급 거절 및 분쟁 대응</h3>
-          <p>보험회사의 면책 주장, 입원 필요성 부정, 진단비 및 후유장해보험금 지급 거절 사유 등을 검토하고 객관적인 근거를 바탕으로 대응 논리를 마련합니다.</p>
-        </article>
-
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>
-              <path d="m9 13.4 2.2 2.2 3.8-4.4"/>
-            </svg>
-          </div>
-          <span class="card-index">03</span>
+          <p>MRI·CT 영상, 진단서, 수술·병리검사 결과를 분석해 의학적 쟁점을 검토합니다.</p>
+        </li>
+        <li>
+          <span class="list-no" aria-hidden="true">02</span>
+          <h3>지급 거절 및 분쟁 대응</h3>
+          <p>보험회사의 면책 주장과 지급 거절 사유를 검토해 객관적인 대응 논리를 마련합니다.</p>
+        </li>
+        <li>
+          <span class="list-no" aria-hidden="true">03</span>
           <h3>근거 중심의 손해사정</h3>
-          <p>의학적 사실관계, 보험약관의 해석, 관련 법률 및 판례를 종합적으로 검토하여 논리적이고 근거가 명확한 손해사정서를 작성합니다.</p>
-        </article>
-      </div>
+          <p>의학적 사실, 약관 해석, 법률·판례를 종합해 논리적인 손해사정서를 작성합니다.</p>
+        </li>
+      </ul>
 
-      <div class="expertise-notes">
-        <article class="analysis-card" aria-labelledby="issues-title">
-          <div class="analysis-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.2 15.2 4.6 4.6"/></svg>
-            <span>Claim Analysis</span>
-          </div>
-          <h3 class="analysis-title" id="issues-title">보험금 지급의 쟁점을 분석합니다.</h3>
-          <p>보험금 청구 과정에서 발생하는 분쟁은 의학적 판단과 보험약관의 해석에 따라 달라질 수 있습니다.</p>
-          <p>박근한 손해사정사는 의무기록과 검사 결과를 면밀히 검토하고, 보험약관 및 관련 법률과 판례를 바탕으로 보험금 지급 여부의 쟁점을 분석합니다.</p>
-          <p>보험회사의 지급 거절 사유를 검토하고, 의학적·법률적 근거를 토대로 합리적인 손해사정과 정당한 보험금의 권리를 찾아드립니다</p>
-        </article>
-
-        <article class="standard-card" aria-labelledby="standard-title">
-          <div class="analysis-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M12 7 5.5 9 3.8 13.2h3.4L5.5 9M12 7l6.5 2 1.7 4.2h-3.4L18.5 9"/></svg>
-            <span>Standard</span>
-          </div>
-          <h3 class="analysis-title" id="standard-title">손해사정의 기준</h3>
-          <p class="standard-lead">의학적 근거를 확인하고, 약관을 해석하며, 법률적 기준에 따라 판단합니다.</p>
-          <p class="standard-body">단순히 보험금 지급을 주장하는 데 그치지 않고, 개별 사건의 사실관계와 쟁점을 분석하여 합리적인 손해사정 결과를 도출하는 것을 업무의 기준으로 삼습니다.</p>
-        </article>
+      <div class="closing">
+        <h3 class="closing-label" id="standard-title">손해사정의 기준</h3>
+        <p class="closing-line" id="issues-title">의학적 근거를 확인하고, 약관을 해석하며, 법률적 기준에 따라 정당한 보험금의 권리를 찾아드립니다</p>
       </div>
     </div>
   </section>
